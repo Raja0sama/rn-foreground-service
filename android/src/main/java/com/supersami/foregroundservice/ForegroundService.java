@@ -113,31 +113,35 @@ public class ForegroundService extends Service {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             switch (customServiceType) {
                 case "camera":
-                    return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                    return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
                 case "connectedDevice":
-                    return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+                    return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
                 case "dataSync":
-                    return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                    return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
                 case "health":
-                    return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
+                    return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
                 case "location":
-                    return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                    return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                case "manifest":
+                    return -1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST
                 case "mediaPlayback":
                     return 2; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                case "mediaProcessing":
+                    return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
                 case "mediaProjection":
-                    return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+                    return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
                 case "microphone":
                     return 128; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
                 case "phoneCall":
-                    return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+                    return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
                 case "remoteMessaging":
-                    return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
+                    return 512; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
                 case "shortService":
                     return 2048; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE
                 case "specialUse":
-                    return 4096; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                    return 1073741824; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE;
                 case "systemExempted":
-                    return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+                    return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
                 default:
                     return 1; // Default to location
             }
@@ -149,31 +153,35 @@ public class ForegroundService extends Service {
         // Use direct integer constants instead of ServiceInfo constants
         switch (customServiceType) {
             case "camera":
-                return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
             case "connectedDevice":
-                return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+                return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
             case "dataSync":
-                return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
             case "health":
-                return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
+                return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
             case "location":
-                return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+            case "manifest":
+                return -1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST
             case "mediaPlayback":
                 return 2; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+            case "mediaProcessing":
+                return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
             case "mediaProjection":
-                return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+                return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
             case "microphone":
                 return 128; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
             case "phoneCall":
-                return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+                return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
             case "remoteMessaging":
-                return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
+                return 512; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
             case "shortService":
                 return 2048; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE
             case "specialUse":
-                return 4096; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                return 1073741824; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             case "systemExempted":
-                return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+                return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
             default:
                 throw new IllegalArgumentException("Unknown foreground service type: " + customServiceType);
         }
