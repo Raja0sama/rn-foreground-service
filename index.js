@@ -179,13 +179,24 @@ const taskRunner = async () => {
   }
 };
 
-const register = ({config: {alert, onServiceErrorCallBack}}) => {
+const register = (options = {}) => {
+  const config = options?.config ?? {};
+
+  const {
+    alert = false,
+    onServiceErrorCallBack,
+  } = config;
+
   if (!serviceRunning) {
     setupServiceErrorListener({
       alert,
       onServiceFailToStart: onServiceErrorCallBack,
     });
-    return ForegroundService.registerForegroundTask('myTaskName', taskRunner);
+
+    return ForegroundService.registerForegroundTask(
+      'myTaskName',
+      taskRunner
+    );
   }
 };
 
