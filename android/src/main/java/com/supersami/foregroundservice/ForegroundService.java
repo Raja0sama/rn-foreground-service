@@ -110,44 +110,36 @@ public class ForegroundService extends Service {
     }
 
     private int getServiceTypeForAndroid10(String customServiceType) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            switch (customServiceType) {
-                case "camera":
-                    return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-                case "connectedDevice":
-                    return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-                case "dataSync":
-                    return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
-                case "health":
-                    return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
-                case "location":
-                    return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-                case "mediaPlayback":
-                    return 2; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-                case "mediaProjection":
-                    return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-                case "microphone":
-                    return 128; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                case "phoneCall":
-                    return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
-                case "remoteMessaging":
-                    return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
-                case "shortService":
-                    return 2048; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE
-                case "specialUse":
-                    return 4096; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-                case "systemExempted":
-                    return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
-                default:
-                    return 1; // Default to location
-            }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            return 0; // This won't be used for Android < 10
         }
-        return 0; // This won't be used for Android < 10
+
+        if (customServiceType == null || customServiceType.trim().isEmpty()) {
+            throw new IllegalArgumentException("ServiceType is required");
+        }
+
+        int combinedServiceTypes = 0;
+        String[] serviceTypeTokens = customServiceType.split("\\|");
+        for (String token : serviceTypeTokens) {
+            String normalizedToken = token == null ? "" : token.trim();
+            if (normalizedToken.isEmpty()) {
+                continue;
+            }
+
+            combinedServiceTypes |= mapServiceType(normalizedToken);
+        }
+
+        if (combinedServiceTypes == 0) {
+            throw new IllegalArgumentException("Unknown foreground service type: " + customServiceType);
+        }
+
+        return combinedServiceTypes;
     }
 
     private int mapServiceType(String customServiceType) {
+        String normalizedServiceType = customServiceType == null ? "" : customServiceType.trim();
         // Use direct integer constants instead of ServiceInfo constants
-        switch (customServiceType) {
+        switch (normalizedServiceType) {
             case "camera":
                 return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
             case "connectedDevice":
@@ -175,7 +167,7 @@ public class ForegroundService extends Service {
             case "systemExempted":
                 return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
             default:
-                throw new IllegalArgumentException("Unknown foreground service type: " + customServiceType);
+                throw new IllegalArgumentException("Unknown foreground service type token: " + normalizedServiceType);
         }
     }
 
