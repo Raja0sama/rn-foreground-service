@@ -6,6 +6,7 @@ import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
+import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.IBinder;
@@ -138,34 +139,33 @@ public class ForegroundService extends Service {
 
     private int mapServiceType(String customServiceType) {
         String normalizedServiceType = customServiceType == null ? "" : customServiceType.trim();
-        // Use direct integer constants instead of ServiceInfo constants
         switch (normalizedServiceType) {
             case "camera":
-                return 8; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
             case "connectedDevice":
-                return 32; // ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE;
             case "dataSync":
-                return 16; // ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC;
             case "health":
-                return 64; // ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_HEALTH;
             case "location":
-                return 1; // ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION;
             case "mediaPlayback":
-                return 2; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK;
             case "mediaProjection":
-                return 4; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
             case "microphone":
-                return 128; // ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
             case "phoneCall":
-                return 256; // ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_PHONE_CALL;
             case "remoteMessaging":
-                return 1024; // ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_REMOTE_MESSAGING;
             case "shortService":
-                return 2048; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_SHORT_SERVICE;
             case "specialUse":
-                return 4096; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE;
             case "systemExempted":
-                return 8192; // ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+                return ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED;
             default:
                 throw new IllegalArgumentException("Unknown foreground service type token: " + normalizedServiceType);
         }
