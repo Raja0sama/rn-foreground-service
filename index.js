@@ -397,8 +397,14 @@ const eventListener = callBack => {
   };
 };
 
-const eventEmitter = new NativeEventEmitter(ForegroundServiceModule);
+const eventEmitter = ForegroundServiceModule
+  ? new NativeEventEmitter(ForegroundServiceModule)
+  : null;
+
 export function setupServiceErrorListener({onServiceFailToStart, alert}) {
+  if (!eventEmitter) {
+    return () => {};
+  }
   const listener = eventEmitter.addListener('onServiceError', message => {
     alert && Alert.alert('Service Error', message);
     if (onServiceFailToStart) {
